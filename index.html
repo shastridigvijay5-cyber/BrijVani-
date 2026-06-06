@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BrijVani</title>
+</head>
+<body style="font-family:Arial; padding:20px">
+
+<h1>BrijVani – Let Numbers Speak</h1>
+
+<p>Select Date of Birth:</p>
+<input id="dob" type="date" />
+<button onclick="calc()">Get Report</button>
+
+<div id="out" style="margin-top:20px"></div>
+
+<script>
+function reduce(n){
+  while(n > 9){
+    n = n.toString().split("").reduce((a,b)=>a+Number(b),0);
+  }
+  return n;
+}
+
+function calc(){
+  let dob = document.getElementById("dob").value;
+
+  if(!dob){
+    alert("Please select DOB");
+    return;
+  }
+
+  let digits = dob.replaceAll("-","").split("").map(Number);
+
+  let dd = Number(dob.split("-")[2]);
+
+  let birthday = reduce(dd);
+
+  let sum = digits.reduce((a,b)=>a+b,0);
+  let destiny = reduce(sum);
+
+  let missing = [];
+  for(let i=1;i<=9;i++){
+    if(!digits.includes(i)) missing.push(i);
+  }
+
+  document.getElementById("out").innerHTML =
+    "<h3>Birthday Number: " + birthday + "</h3>" +
+    "<h3>Destiny Number: " + destiny + "</h3>" +
+    "<h3>Missing Numbers: " + missing.join(", ") + "</h3>" +
+    "<hr>" +
+    "<h3>Premium Report ₹299</h3>" +
+    "<p>UPI: velvetbombay01@okhdfcbank</p>";
+}
+</script>
+
+</body>
+</html>
